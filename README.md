@@ -25,7 +25,7 @@ Your high score and number of games are stored locally (browser storage on the w
 
 ## Run it locally
 ### Prerequisites
-- [Rust](https://rustup.rs/) (stable, edition 2024 → Rust 1.85 or newer)
+- [Rust](https://rustup.rs/) (stable, Rust 1.88 or newer)
 - Linux only: `sudo apt install libasound2-dev libx11-dev libxi-dev libgl1-mesa-dev`
 - macOS and Windows need nothing else.
 
