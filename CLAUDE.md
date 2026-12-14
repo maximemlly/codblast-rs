@@ -41,9 +41,9 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 
 ## Plan (cocher au fur et à mesure)
 - [x] 0. Setup: `git init`, `cargo init`, `.gitignore`, repo GitHub, protection de `main`, ce CLAUDE.md. PR #1 `chore/setup`.
-- [ ] 1. CI: `ci.yml` (PR `ci/workflows`).
-- [ ] 2. Core: `Grid`, `Piece`/shapes, placement, détection/effacement lignes+colonnes, game over + tests unitaires (PR `feat/core`).
-- [ ] 3. Score & streak, `GameState` (tray, refill, highscore) + tests (PR `feat/scoring`).
+- [x] 1. CI: `ci.yml` (PR `ci/workflows`).
+- [x] 2. Core: `Grid`, `Piece`/shapes, placement, détection/effacement lignes+colonnes, game over + tests unitaires (PR `feat/core`).
+- [x] 3. (fait avec 2) Score & streak, `GameState` (tray, refill, highscore) + tests (PR `feat/scoring`).
 - [ ] 4. Rendu plateau + tray + drag & drop + fantôme (PR `feat/board-ui`).
 - [ ] 5. Particules + animations d'effacement (PR `feat/particles`).
 - [ ] 6. Écrans Home / Game / GameOver / Stats / About + persistance + polices/thème (PR `feat/screens`).
@@ -53,3 +53,5 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 
 ## Journal / pièges
 (à compléter)
+- API core: `GameState::new(seed)`, `.place(slot,row,col)->Option<Outcome>` (row/col = coin haut-gauche de la pièce), `.can_place`, `.tray`, `.grid.get(r,c)->Option<u8 color idx>`, `.score/.streak/.game_over`. `lib.rs` expose `core`; `main.rs` = UI. Highscore/stats NON gérés dans core (étape 6, quad-storage).
+- clippy edition 2024: let-chains OK; boucles indexées interdites (`needless_range_loop`).
