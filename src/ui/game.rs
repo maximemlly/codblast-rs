@@ -1,4 +1,4 @@
-use super::{layout::Layout, particles::Effects, theme::*};
+use super::{input::Pointer, layout::Layout, particles::Effects, theme::*, widgets::*};
 use crate::core::{GameState, Outcome, SIZE, Shape};
 use macroquad::prelude::*;
 
@@ -11,9 +11,6 @@ struct Drag {
 pub struct Game {
     pub state: GameState,
     drag: Option<Drag>,
-    was_down: bool,
-    last_pos: Vec2,
-    touch: bool,
     fx: Effects,
 }
 
@@ -22,37 +19,13 @@ impl Game {
         Self {
             state: GameState::new(seed),
             drag: None,
-            was_down: false,
-            last_pos: Vec2::ZERO,
-            touch: false,
             fx: Effects::default(),
         }
     }
 
-    /// Unified mouse/touch pointer: `(position, is_down)`.
-    fn pointer(&mut self) -> (Vec2, bool) {
-        if let Some(t) = touches().first() {
-            self.touch = true;
-            self.last_pos = t.position;
-            return (
-                t.position,
-                matches!(
-                    t.phase,
-                    TouchPhase::Started | TouchPhase::Moved | TouchPhase::Stationary
-                ),
-            );
-        }
-        let (x, y) = mouse_position();
-        if self.last_pos != vec2(x, y) || is_mouse_button_down(MouseButton::Left) {
-            self.touch = false;
-        }
-        self.last_pos = vec2(x, y);
-        (self.last_pos, is_mouse_button_down(MouseButton::Left))
-    }
-
     /// Held piece is lifted above the finger on touch screens so it stays visible.
-    fn lift(&self, layout: &Layout) -> Vec2 {
-        if self.touch {
+    fn lift(ptr: &Pointer, layout: &Layout) -> Vec2 {
+        if ptr.touch {
             vec2(0.0, -layout.cell * 1.5)
         } else {
             Vec2::ZERO
@@ -60,12 +33,10 @@ impl Game {
     }
 
     /// Handles input; returns the outcome when a piece was placed.
-    pub fn update(&mut self) -> Option<Outcome> {
+    pub fn update(&mut self, ptr: &Pointer) -> Option<Outcome> {
         let layout = Layout::new(screen_width(), screen_height());
         self.fx.update(get_frame_time());
-        let (pos, down) = self.pointer();
-        let (pressed, released) = (down && !self.was_down, !down && self.was_down);
-        self.was_down = down;
+        let (pos, pressed, released) = (ptr.pos, ptr.pressed, ptr.released);
 
         if self.state.game_over {
             self.drag = None;
@@ -77,7 +48,7 @@ impl Game {
         {
             self.drag = Some(Drag { slot, center: pos });
         }
-        let lift = self.lift(&layout);
+        let lift = Self::lift(ptr, &layout);
         if let Some(d) = &mut self.drag {
             d.center = pos + lift;
         }
@@ -102,27 +73,25 @@ impl Game {
         }
     }
 
-    pub fn draw(&self) {
+    pub fn draw(&self, fonts: &Fonts, best: u32) {
         let layout = Layout::new(screen_width(), screen_height());
         clear_background(BG);
-        self.draw_header(&layout);
+        self.draw_header(&layout, fonts, best);
         self.draw_board(&layout);
         self.draw_tray(&layout);
         self.draw_drag(&layout);
-        self.fx.draw(ACCENT, layout.cell * 0.9);
+        self.fx.draw(&fonts.title, ACCENT, layout.cell * 0.9);
     }
 
-    fn draw_header(&self, l: &Layout) {
-        let txt = format!("SCORE {}", self.state.score);
-        let size = l.header_h * 0.55;
-        let dim = measure_text(&txt, None, size as u16, 1.0);
-        draw_text(
-            &txt,
-            (screen_width() - dim.width) / 2.0,
-            l.board.y - l.header_h * 0.3,
-            size,
-            TEXT,
+    fn draw_header(&self, l: &Layout, fonts: &Fonts, best: u32) {
+        let size = l.header_h * 0.3;
+        let txt = format!(
+            "SCORE {}   BEST {}",
+            self.state.score,
+            best.max(self.state.score)
         );
+        let y = l.board.y - l.header_h * 0.12;
+        text_centered(&fonts.body, &txt, screen_width() / 2.0, y, size, TEXT);
     }
 
     fn draw_board(&self, l: &Layout) {

@@ -1,4 +1,4 @@
-use codblast_rs::ui::game::Game;
+use codblast_rs::ui::app::App;
 use macroquad::prelude::*;
 
 fn window_conf() -> Conf {
@@ -13,14 +13,9 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let seed = macroquad::miniquad::date::now() as u64;
-    let mut game = Game::new(seed);
+    let mut app = App::new();
     loop {
-        game.update();
-        game.draw();
-        if game.state.game_over && is_mouse_button_pressed(MouseButton::Left) {
-            game = Game::new(seed ^ (get_time() * 1e6) as u64);
-        }
+        app.frame();
         next_frame().await;
     }
 }
