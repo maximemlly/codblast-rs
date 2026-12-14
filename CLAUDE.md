@@ -17,7 +17,7 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 - **Game over**: aucune pièce restante ne rentre nulle part → compteur de parties +1, highscore mis à jour, retour menu.
 - Persistance (localStorage): `codblast_highscore`, `codblast_games_played`.
 - Écrans: Home (titre, highscore, Start), Game (score, New Game, canvas), Stats (highscore, parties), About; navbar + footer crédits.
-- Style: fond `#0b0b0b`, vert néon `#40A578` (glow), polices Bungee (titres) + Geo. Assets à reprendre: `~/Projets/codblast/public/{logo.png,favicon.ico,CNAME}`.
+- Style: fond `#0b0b0b`, vert néon `#40A578` (glow), polices Bungee (titres) + Geo. Logo/favicon: `web/logo.png` et `web/favicon.ico` (fournis par l'utilisateur, logo de blocs orange; pas d'icône de fenêtre native).
 
 ## Décisions techniques
 - **Rust + macroquad** (natif + WASM avec le même code, drag/tactile/particules simples). Écrans = machine à états dans le jeu (pas de HTML multi-pages).
