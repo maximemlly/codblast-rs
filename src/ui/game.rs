@@ -1,4 +1,4 @@
-use super::{layout::Layout, theme::*};
+use super::{layout::Layout, particles::Effects, theme::*};
 use crate::core::{GameState, Outcome, SIZE, Shape};
 use macroquad::prelude::*;
 
@@ -14,6 +14,7 @@ pub struct Game {
     was_down: bool,
     last_pos: Vec2,
     touch: bool,
+    fx: Effects,
 }
 
 impl Game {
@@ -24,6 +25,7 @@ impl Game {
             was_down: false,
             last_pos: Vec2::ZERO,
             touch: false,
+            fx: Effects::default(),
         }
     }
 
@@ -60,6 +62,7 @@ impl Game {
     /// Handles input; returns the outcome when a piece was placed.
     pub fn update(&mut self) -> Option<Outcome> {
         let layout = Layout::new(screen_width(), screen_height());
+        self.fx.update(get_frame_time());
         let (pos, down) = self.pointer();
         let (pressed, released) = (down && !self.was_down, !down && self.was_down);
         self.was_down = down;
@@ -81,9 +84,22 @@ impl Game {
         if released && let Some(d) = self.drag.take() {
             let shape = self.state.tray[d.slot]?.shape;
             let (row, col) = layout.drop_cell(d.center, shape)?;
-            return self.state.place(d.slot, row, col);
+            let outcome = self.state.place(d.slot, row, col)?;
+            self.spawn_fx(&layout, &outcome);
+            return Some(outcome);
         }
         None
+    }
+
+    fn spawn_fx(&mut self, l: &Layout, o: &Outcome) {
+        let half = vec2(l.cell, l.cell) / 2.0;
+        for &(r, c, color) in &o.cleared {
+            self.fx.burst(l.cell_pos(r, c) + half, piece_color(color));
+        }
+        if o.points > 0 {
+            let mid = l.board + vec2(l.board_size(), l.board_size()) / 2.0;
+            self.fx.popup(mid, format!("+{}", o.points));
+        }
     }
 
     pub fn draw(&self) {
@@ -93,6 +109,7 @@ impl Game {
         self.draw_board(&layout);
         self.draw_tray(&layout);
         self.draw_drag(&layout);
+        self.fx.draw(ACCENT, layout.cell * 0.9);
     }
 
     fn draw_header(&self, l: &Layout) {

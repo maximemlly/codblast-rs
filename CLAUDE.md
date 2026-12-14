@@ -45,7 +45,7 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 - [x] 2. Core: `Grid`, `Piece`/shapes, placement, détection/effacement lignes+colonnes, game over + tests unitaires (PR `feat/core`).
 - [x] 3. (fait avec 2) Score & streak, `GameState` (tray, refill, highscore) + tests (PR `feat/scoring`).
 - [x] 4. Rendu plateau + tray + drag & drop + fantôme (PR `feat/board-ui`).
-- [ ] 5. Particules + animations d'effacement (PR `feat/particles`).
+- [x] 5. Particules + animations d'effacement (PR `feat/particles`).
 - [ ] 6. Écrans Home / Game / GameOver / Stats / About + persistance + polices/thème (PR `feat/screens`).
 - [ ] 7. Build WASM + déploiement Pages (`pages.yml`), test tactile/responsive (PR `ci/pages`).
 - [ ] 8. README (prérequis Rust, `cargo run`, build WASM, tests, crédits, licence) + finitions (PR `docs/readme`).
