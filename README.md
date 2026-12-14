@@ -23,6 +23,9 @@ Drag the three pieces at the bottom onto the 8×8 grid. Complete full rows and c
 
 Your high score and number of games are stored locally (browser storage on the web, a local file on desktop).
 
+## Download
+Pre-built binaries for Linux, Windows and macOS (Intel + Apple Silicon) are attached to each [release](https://github.com/maximemlly/codblast-rs/releases). They are not code-signed: on macOS right-click → *Open* the first time, on Windows choose *More info → Run anyway*.
+
 ## Run it locally
 ### Prerequisites
 - [Rust](https://rustup.rs/) (stable, Rust 1.88 or newer)
