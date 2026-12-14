@@ -1,0 +1,4 @@
+# Recent rustc no longer allows undefined wasm symbols by default; macroquad's JS glue
+# (sapp-jsutils, quad-storage) provides them at runtime from the browser.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--allow-undefined"]
