@@ -62,7 +62,7 @@ impl Effects {
         self.popups.retain(|p| p.life > 0.0);
     }
 
-    pub fn draw(&self, text_color: Color, font_size: f32) {
+    pub fn draw(&self, font: &Font, text_color: Color, font_size: f32) {
         for p in &self.particles {
             let c = Color {
                 a: p.life,
@@ -77,12 +77,11 @@ impl Effects {
             );
         }
         for p in &self.popups {
-            let dim = measure_text(&p.text, None, font_size as u16, 1.0);
             let c = Color {
                 a: p.life.min(1.0),
                 ..text_color
             };
-            draw_text(&p.text, p.pos.x - dim.width / 2.0, p.pos.y, font_size, c);
+            super::widgets::text_centered(font, &p.text, p.pos.x, p.pos.y, font_size, c);
         }
     }
 

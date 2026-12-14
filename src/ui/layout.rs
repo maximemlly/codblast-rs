@@ -1,5 +1,5 @@
 use crate::core::{SIZE, Shape};
-use macroquad::prelude::{Vec2, vec2};
+use macroquad::prelude::{Rect, Vec2, vec2};
 
 /// Screen geometry, recomputed every frame so resizing / rotating just works.
 #[derive(Clone, Copy, Debug)]
@@ -14,7 +14,7 @@ const TRAY_SCALE: f32 = 0.7;
 
 impl Layout {
     pub fn new(sw: f32, sh: f32) -> Self {
-        let header_h = (sh * 0.09).clamp(48.0, 90.0);
+        let header_h = (sh * 0.11).clamp(72.0, 110.0);
         let board_size = (sw * 0.94).min((sh - header_h) * 0.66).clamp(80.0, 560.0);
         let cell = board_size / SIZE as f32;
         let tray_h = cell * 3.4;
@@ -25,6 +25,16 @@ impl Layout {
             tray_h,
             header_h,
         }
+    }
+
+    /// Small header buttons: (menu, new game).
+    pub fn header_buttons(&self) -> (Rect, Rect) {
+        let (w, h) = (self.cell * 2.2, self.header_h * 0.4);
+        let y = self.board.y - self.header_h + 4.0;
+        (
+            Rect::new(self.board.x, y, w, h),
+            Rect::new(self.board.x + self.board_size() - w, y, w, h),
+        )
     }
 
     pub fn board_size(&self) -> f32 {
