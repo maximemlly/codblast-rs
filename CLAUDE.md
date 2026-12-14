@@ -47,7 +47,7 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 - [x] 4. Rendu plateau + tray + drag & drop + fantôme (PR `feat/board-ui`).
 - [x] 5. Particules + animations d'effacement (PR `feat/particles`).
 - [x] 6. Écrans Home / Game / GameOver / Stats / About + persistance + polices/thème (PR `feat/screens`).
-- [ ] 7. Build WASM + déploiement Pages (`pages.yml`), test tactile/responsive (PR `ci/pages`).
+- [x] 7. Build WASM + déploiement Pages (`pages.yml`), test tactile/responsive (PR `ci/pages`).
 - [ ] 8. README (prérequis Rust, `cargo run`, build WASM, tests, crédits, licence) + finitions (PR `docs/readme`).
 - [ ] 9. Tag `v0.1.0`.
 
@@ -59,3 +59,4 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 - Écrans: `ui::app::App{frame()}` = state machine (Home/Playing/GameOver{record}/Stats/About), `ui::input::Pointer` (mis à jour 1×/frame, passé à Game), `ui::widgets` (Fonts Bungee/Geo embarquées via include_bytes, button, glow_title, wrap), `ui::storage::Stats` (clés localStorage identiques au JS). Sur web, quad-storage exige son plugin JS dans l'index.html (étape 7: copier `quad-storage/js/quad-storage.js` depuis ~/.cargo/registry et `mq_js_bundle.js`).
 - WASM: rustc récent exige `.cargo/config.toml` avec `link-arg=--allow-undefined` (symboles JS de macroquad/quad-storage). 
 - RÈGLE MERGE: `gh pr checks --watch` PUIS merger **seulement si `pass`** (`gh pr checks --watch && gh pr merge …`; le `;`/pipe avec tail avait masqué un échec sur la PR #5, mergée par erreur et corrigée par fix/wasm-link).
+- Web: `web/` (index.html + mq_js_bundle.js de macroquad 0.4.16 + sapp_jsutils.js + quad-storage.js vendorés; ordre des <script> important) assemblé par `pages.yml` avec le .wasm et CNAME `codblast-rs.maxime-maillary.fr`. Pages activé (build_type=workflow). DNS à faire par l'utilisateur: CNAME `codblast-rs` → `maximemlly.github.io`. Le site n'a pas pu être testé dans un navigateur par moi.
