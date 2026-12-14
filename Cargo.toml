@@ -2,6 +2,10 @@
 name = "codblast-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Cod'Blast, a Block Blast inspired puzzle game, in Rust"
+repository = "https://github.com/maximemlly/codblast-rs"
 
 [dependencies]
 macroquad = "0.4.16"

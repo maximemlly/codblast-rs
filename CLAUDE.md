@@ -48,7 +48,7 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 - [x] 5. Particules + animations d'effacement (PR `feat/particles`).
 - [x] 6. Écrans Home / Game / GameOver / Stats / About + persistance + polices/thème (PR `feat/screens`).
 - [x] 7. Build WASM + déploiement Pages (`pages.yml`), test tactile/responsive (PR `ci/pages`).
-- [ ] 8. README (prérequis Rust, `cargo run`, build WASM, tests, crédits, licence) + finitions (PR `docs/readme`).
+- [x] 8. README (prérequis Rust, `cargo run`, build WASM, tests, crédits, licence) + finitions (PR `docs/readme`).
 - [ ] 9. Tag `v0.1.0`.
 
 ## Journal / pièges
