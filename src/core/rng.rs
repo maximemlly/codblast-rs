@@ -14,7 +14,7 @@ impl Rng {
         self.0.wrapping_mul(0x2545_F491_4F6C_DD1D)
     }
 
-    /// Uniform-ish value in `0..n` (modulo bias is irrelevant for n <= 6).
+    /// Uniform-ish value in `0..n` (modulo bias is irrelevant for n <= 15).
     pub fn below(&mut self, n: usize) -> usize {
         (self.next_u64() % n as u64) as usize
     }

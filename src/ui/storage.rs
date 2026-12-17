@@ -1,6 +1,7 @@
 use quad_storage::STORAGE;
 
-const HIGH: &str = "codblast_highscore";
+// v2: the new pieces made older high scores incomparable.
+const HIGH: &str = "codblast_highscore_v2";
 const GAMES: &str = "codblast_games_played";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

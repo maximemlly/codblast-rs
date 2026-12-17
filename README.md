@@ -13,7 +13,7 @@
 </div>
 
 ## How to play
-Drag the three pieces at the bottom onto the 8×8 grid. Complete full rows and columns to clear them. The game ends when none of your remaining pieces fits anywhere. Pieces cannot be rotated, and the tray is refilled only once all three are placed.
+Drag the three pieces at the bottom onto the 8×8 grid. Complete full rows and columns to clear them. The game ends when none of your remaining pieces fits anywhere. Pieces come in 15 shapes, spawned in any rotation (you cannot turn them yourself), and the tray is refilled only once all three are placed.
 
 | Action | Points |
 | :-- | :-- |

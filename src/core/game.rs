@@ -54,7 +54,9 @@ impl GameState {
     fn refill(&mut self) {
         for i in 0..TRAY {
             if self.tray[i].is_none() {
-                let shape = Shape::ALL[self.rng.below(Shape::ALL.len())];
+                // Piece first, then orientation: 4-way pieces are no more frequent.
+                let turns = Shape::ALL[self.rng.below(Shape::ALL.len())].orientations();
+                let shape = turns[self.rng.below(turns.len())];
                 let color = self.rng.below(COLORS) as u8;
                 self.tray[i] = Some(Piece { shape, color });
             }
@@ -129,13 +131,26 @@ mod tests {
         assert!(g.tray.iter().all(Option::is_some) && g.score == 0 && !g.game_over);
     }
 
+    #[test]
+    fn every_orientation_can_be_drawn() {
+        let mut seen: Vec<Shape> = Vec::new();
+        for seed in 1..2000 {
+            for p in GameState::new(seed).tray.into_iter().flatten() {
+                if !seen.contains(&p.shape) {
+                    seen.push(p.shape);
+                }
+            }
+        }
+        assert_eq!(seen.len(), 37);
+    }
+
     /// Fills row 0 except col 0..shape width, then drops a Horizontal to complete it.
     fn almost_full_row(g: &mut GameState) {
         for c in 3..SIZE {
-            g.grid.place(Shape::Single, 0, c, 0);
+            g.grid.place(Shape::SINGLE, 0, c, 0);
         }
         g.tray = [Some(Piece {
-            shape: Shape::Horizontal,
+            shape: Shape::BAR3,
             color: 1,
         }); TRAY];
     }
@@ -155,7 +170,7 @@ mod tests {
         // second consecutive clear: 80 * streak(2)
         almost_full_row(&mut g);
         g.tray[1] = Some(Piece {
-            shape: Shape::Horizontal,
+            shape: Shape::BAR3,
             color: 1,
         });
         let o = g.place(1, 0, 0).unwrap();
@@ -167,7 +182,7 @@ mod tests {
         let mut g = GameState::new(1);
         g.streak = 3;
         g.tray = [Some(Piece {
-            shape: Shape::Single,
+            shape: Shape::SINGLE,
             color: 0,
         }); TRAY];
         g.place(0, 4, 4).unwrap();
@@ -178,7 +193,7 @@ mod tests {
     fn tray_refills_only_when_empty() {
         let mut g = GameState::new(7);
         g.tray = [Some(Piece {
-            shape: Shape::Single,
+            shape: Shape::SINGLE,
             color: 0,
         }); TRAY];
         g.place(0, 0, 0).unwrap();
@@ -193,7 +208,7 @@ mod tests {
         let mut g = GameState::new(7);
         g.tray = [
             Some(Piece {
-                shape: Shape::Square,
+                shape: Shape::SQUARE2,
                 color: 0,
             }),
             None,
@@ -212,17 +227,17 @@ mod tests {
         for r in 0..SIZE {
             for c in 0..SIZE {
                 if (r + c) % 2 == 0 && !(r == 7 && c == 7) {
-                    g.grid.place(Shape::Single, r, c, 0);
+                    g.grid.place(Shape::SINGLE, r, c, 0);
                 }
             }
         }
         g.tray = [
             Some(Piece {
-                shape: Shape::Single,
+                shape: Shape::SINGLE,
                 color: 0,
             }),
             Some(Piece {
-                shape: Shape::Horizontal,
+                shape: Shape::BAR3,
                 color: 0,
             }),
             None,

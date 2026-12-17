@@ -11,6 +11,8 @@ pub struct Layout {
 }
 
 const TRAY_SCALE: f32 = 0.7;
+/// Widest a tray piece may be, in board cells (a slot is 8/3).
+const TRAY_MAX_CELLS: f32 = 2.5;
 
 impl Layout {
     pub fn new(sw: f32, sh: f32) -> Self {
@@ -45,8 +47,10 @@ impl Layout {
         self.board + vec2(col as f32, row as f32) * self.cell
     }
 
-    pub fn tray_cell(&self) -> f32 {
-        self.cell * TRAY_SCALE
+    /// Cell size in the tray; long pieces shrink to stay inside their slot.
+    pub fn tray_cell(&self, shape: Shape) -> f32 {
+        let longest = shape.width().max(shape.height()) as f32;
+        self.cell * TRAY_SCALE.min(TRAY_MAX_CELLS / longest)
     }
 
     /// Top-left of a shape drawn centered in tray slot `i`.
@@ -56,7 +60,7 @@ impl Layout {
             self.board.x + slot_w * (i as f32 + 0.5),
             self.board.y + self.board_size() + self.tray_h / 2.0,
         );
-        let size = vec2(shape.width() as f32, shape.height() as f32) * self.tray_cell();
+        let size = vec2(shape.width() as f32, shape.height() as f32) * self.tray_cell(shape);
         center - size / 2.0
     }
 
@@ -88,9 +92,9 @@ mod tests {
         let l = Layout::new(800.0, 1000.0);
         // center of the single piece exactly on cell (2,3)
         let c = l.cell_pos(2, 3) + vec2(l.cell, l.cell) / 2.0;
-        assert_eq!(l.drop_cell(c, Shape::Single), Some((2, 3)));
+        assert_eq!(l.drop_cell(c, Shape::SINGLE), Some((2, 3)));
         assert_eq!(
-            l.drop_cell(l.board - vec2(l.cell, 0.0), Shape::Single),
+            l.drop_cell(l.board - vec2(l.cell, 0.0), Shape::SINGLE),
             None
         );
     }

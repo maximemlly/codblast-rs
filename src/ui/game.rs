@@ -24,9 +24,10 @@ impl Game {
     }
 
     /// Held piece is lifted above the finger on touch screens so it stays visible.
-    fn lift(ptr: &Pointer, layout: &Layout) -> Vec2 {
+    fn lift(ptr: &Pointer, layout: &Layout, shape: Shape) -> Vec2 {
         if ptr.touch {
-            vec2(0.0, -layout.cell * 1.5)
+            // at least 1.5 cells, and enough for a tall piece to clear the finger
+            vec2(0.0, -layout.cell * (shape.height() as f32 / 2.0).max(1.5))
         } else {
             Vec2::ZERO
         }
@@ -48,9 +49,10 @@ impl Game {
         {
             self.drag = Some(Drag { slot, center: pos });
         }
-        let lift = Self::lift(ptr, &layout);
-        if let Some(d) = &mut self.drag {
-            d.center = pos + lift;
+        if let Some(d) = &mut self.drag
+            && let Some(p) = self.state.tray[d.slot]
+        {
+            d.center = pos + Self::lift(ptr, &layout, p.shape);
         }
         if released && let Some(d) = self.drag.take() {
             let shape = self.state.tray[d.slot]?.shape;
@@ -119,7 +121,7 @@ impl Game {
             draw_shape(
                 p.shape,
                 l.tray_piece_pos(i, p.shape),
-                l.tray_cell(),
+                l.tray_cell(p.shape),
                 piece_color(p.color),
                 1.0,
             );
