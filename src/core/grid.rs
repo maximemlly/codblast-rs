@@ -76,23 +76,23 @@ mod tests {
     #[test]
     fn bounds_and_collisions() {
         let mut g = Grid::new();
-        assert!(g.can_place(Shape::Horizontal, 0, 5));
-        assert!(!g.can_place(Shape::Horizontal, 0, 6)); // overflows right
-        assert!(!g.can_place(Shape::Vertical, 6, 0)); // overflows bottom
-        assert!(!g.can_place(Shape::Single, 8, 0));
-        g.place(Shape::Single, 3, 3, 1);
-        assert!(!g.can_place(Shape::Square, 2, 2)); // overlaps
-        assert!(g.can_place(Shape::Square, 4, 4));
+        assert!(g.can_place(Shape::BAR3, 0, 5));
+        assert!(!g.can_place(Shape::BAR3, 0, 6)); // overflows right
+        assert!(!g.can_place(Shape::BAR3.rotated(), 6, 0)); // overflows bottom
+        assert!(!g.can_place(Shape::SINGLE, 8, 0));
+        g.place(Shape::SINGLE, 3, 3, 1);
+        assert!(!g.can_place(Shape::SQUARE2, 2, 2)); // overlaps
+        assert!(g.can_place(Shape::SQUARE2, 4, 4));
     }
 
     #[test]
     fn l_and_t_ignore_empty_matrix_cells() {
         let mut g = Grid::new();
-        g.place(Shape::Single, 0, 1, 0); // sits in the empty corner of L
+        g.place(Shape::SINGLE, 0, 1, 0); // sits in the empty corner of L
         assert!(g.can_place(Shape::L, 0, 0));
-        assert!(!g.can_place(Shape::Horizontal, 0, 0));
+        assert!(!g.can_place(Shape::BAR3, 0, 0));
         let mut g = Grid::new();
-        g.place(Shape::Single, 1, 0, 0); // sits in the empty corner of T
+        g.place(Shape::SINGLE, 1, 0, 0); // sits in the empty corner of T
         assert!(g.can_place(Shape::T, 0, 0));
     }
 
@@ -100,9 +100,9 @@ mod tests {
     fn rows_and_cols_clear_together() {
         let mut g = Grid::new();
         for i in 0..SIZE {
-            g.place(Shape::Single, 2, i, 1); // row 2
+            g.place(Shape::SINGLE, 2, i, 1); // row 2
             if i != 2 {
-                g.place(Shape::Single, i, 5, 2); // col 5 (row 2 already filled at (2,5))
+                g.place(Shape::SINGLE, i, 5, 2); // col 5 (row 2 already filled at (2,5))
             }
         }
         assert_eq!((g.full_rows(), g.full_cols()), (vec![2], vec![5]));
@@ -117,9 +117,9 @@ mod tests {
         let mut g = Grid::new();
         for r in 0..SIZE {
             for c in 0..SIZE {
-                g.place(Shape::Single, r, c, 0);
+                g.place(Shape::SINGLE, r, c, 0);
             }
         }
-        assert!(!g.can_fit_anywhere(Shape::Single));
+        assert!(!g.can_fit_anywhere(Shape::SINGLE));
     }
 }

@@ -10,6 +10,7 @@ Réécriture en Rust de **Cod'Blast** (clone de Block Blast, projet de cours JS,
 
 ## Spec du jeu d'origine (ne pas relire le JS)
 - Grille **8×8**. 3 pièces proposées en bas (tray); pas de rotation; **le tray n'est rempli à nouveau que quand les 3 sont posées**.
+- Version Rust : 15 formes dans toutes leurs rotations (`docs/superpowers/specs/2026-12-17-more-shapes-design.md`), meilleur score sous `codblast_highscore_v2`. Ce qui suit sur les pièces et la persistance décrit le JS.
 - 6 pièces (matrices 1/0): Horizontal `[[1,1,1]]`, Vertical `[[1],[1],[1]]`, Single `[[1]]`, Square `[[1,1],[1,1]]`, T `[[1,1,1],[0,1,0]]`, L `[[1,0],[1,0],[1,1]]`. Tirage uniforme; couleur au hasard parmi `#006769 #40A578 #9DDE8B #E6FF94`.
 - Interaction: drag & drop (souris/tactile) depuis le tray; la pièce est centrée sous le curseur; aperçu fantôme (alpha 0.3) si placement valide; pièce tenue alpha 0.7. Lâcher invalide = pièce retourne au tray.
 - Fin de tour: lignes ET colonnes pleines effacées simultanément (croisement compris). Particules (10 par case, vitesse ±6, gravité 0.1, vie décroît 0.02–0.05).
