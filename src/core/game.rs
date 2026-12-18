@@ -61,6 +61,26 @@ impl GameState {
                 self.tray[i] = Some(Piece { shape, color });
             }
         }
+        // Never deal a hand where nothing fits: swap one piece for one that does.
+        if !self
+            .tray
+            .iter()
+            .flatten()
+            .any(|p| self.grid.can_fit_anywhere(p.shape))
+        {
+            let fits: Vec<Shape> = Shape::ALL
+                .iter()
+                .flat_map(|s| s.orientations())
+                .filter(|&s| self.grid.can_fit_anywhere(s))
+                .collect();
+            if !fits.is_empty() {
+                let slot = self.rng.below(TRAY);
+                let shape = fits[self.rng.below(fits.len())];
+                if let Some(p) = &mut self.tray[slot] {
+                    p.shape = shape;
+                }
+            }
+        }
     }
 
     pub fn can_place(&self, slot: usize, row: usize, col: usize) -> bool {
@@ -129,6 +149,29 @@ mod tests {
     fn new_game_has_full_tray() {
         let g = GameState::new(42);
         assert!(g.tray.iter().all(Option::is_some) && g.score == 0 && !g.game_over);
+    }
+
+    #[test]
+    fn new_hand_always_has_a_placeable_piece() {
+        for seed in 1..300 {
+            let mut g = GameState::new(seed);
+            for r in 0..SIZE {
+                for c in 0..SIZE {
+                    if (r, c) != (3, 3) {
+                        g.grid.place(Shape::SINGLE, r, c, 0);
+                    }
+                }
+            }
+            g.tray = [None; TRAY];
+            g.refill();
+            assert!(
+                g.tray
+                    .iter()
+                    .flatten()
+                    .any(|p| g.grid.can_fit_anywhere(p.shape)),
+                "seed {seed}"
+            );
+        }
     }
 
     #[test]

@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Each new hand of three pieces now always contains at least one piece that can be
+  placed on the board, so a hand can no longer end the game on arrival.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
@@ -38,6 +44,7 @@ First playable Rust version of Cod'Blast.
 - Rust-orange theme.
 - Desktop and WebAssembly builds, deployed to GitHub Pages.
 
+[Unreleased]: https://github.com/maximemlly/codblast-rs/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/maximemlly/codblast-rs/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/maximemlly/codblast-rs/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/maximemlly/codblast-rs/releases/tag/v0.1.0
